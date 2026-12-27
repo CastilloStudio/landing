@@ -1,0 +1,66 @@
+---
+import Legal from '../../layouts/Legal.astro';
+import { SITE } from '../../config';
+
+const soporte = `${import.meta.env.BASE_URL}/setas/soporte/`.replace(/\/{2,}/g, '/');
+const contacto = `mailto:${SITE.email}?subject=Privacidad%20de%20Setas`;
+---
+
+<Legal titulo="Política de privacidad de Setas" actualizado="27 de diciembre de 2026">
+  <p>
+    Setas guarda dónde aparcas, graba las rutas que inicias y te guía de vuelta al coche. La app funciona
+    sin cuenta y no usa publicidad, analítica ni tecnologías de seguimiento.
+  </p>
+
+  <h2>Datos guardados en el móvil</h2>
+  <ul>
+    <li>
+      <strong>Ubicación.</strong> Con tu permiso, Setas muestra tu posición. Cuando inicias una salida,
+      sigue usando la ubicación con la pantalla bloqueada para guardar el recorrido y guiarte de vuelta.
+      La grabación termina al cerrar la salida en la app.
+    </li>
+    <li>
+      <strong>Diario y mapas.</strong> Las rutas, los setales, las notas, las fotos y los mapas descargados
+      quedan guardados en el dispositivo. Si eliges compartir algo, el envío lo hace la aplicación que selecciones.
+    </li>
+    <li>
+      <strong>Cámara, movimiento y avisos.</strong> La cámara sirve para las fotos que decides añadir.
+      Los datos de movimiento orientan la flecha en iPhone. Las notificaciones avisan de cuándo volver.
+      Puedes cambiar estos permisos en los ajustes del móvil.
+    </li>
+  </ul>
+  <p>
+    Puedes borrar entradas y mapas desde la app. Al desinstalarla se eliminan sus datos locales.
+    Las copias del dispositivo y los archivos que hayas compartido se gestionan por separado.
+  </p>
+
+  <h2>Consultas a servicios externos</h2>
+  <p>
+    Con conexión, Setas solicita datos a los servicios que se indican abajo. El proveedor recibe la dirección IP
+    de la conexión y los datos necesarios para responder a la consulta. La app envía el área visible, el punto
+    consultado o el texto de búsqueda, según la función. El diario, las rutas completas, las notas y las fotos
+    quedan fuera de esas consultas.
+  </p>
+  <ul>
+    <li><strong>IGN e IDEE.</strong> Mapas, ortofotos, relieve y altitud de la zona consultada.</li>
+    <li><strong>MITECO.</strong> Tipos de bosque de la zona visible o del punto consultado.</li>
+    <li><strong>Junta de Castilla y León.</strong> Acotados y otros datos del terreno.</li>
+    <li><strong>Catastro.</strong> Paraje y uso del suelo del punto consultado.</li>
+    <li><strong>CartoCiudad.</strong> Texto de búsqueda de lugares.</li>
+    <li>
+      <strong>Open-Meteo.</strong> Cuando está disponible la consulta del tiempo, recibe las coordenadas del lugar
+      consultado, redondeadas a cuatro decimales, para devolver información meteorológica.
+    </li>
+  </ul>
+  <p>Estos servicios tratan las peticiones según sus propias condiciones y políticas de privacidad.</p>
+
+  <h2>Responsable y contacto</h2>
+  <p>
+    El responsable es {SITE.nombre}. Para cuestiones de privacidad o para ejercer tus derechos,
+    escribe a <a href={contacto}>{SITE.email}</a>.
+  </p>
+  <p>
+    Si nos escribes, usamos tu dirección de correo y el contenido de tu mensaje para atender la consulta.
+    Para dudas sobre el funcionamiento, visita el <a href={soporte}>soporte de Setas</a>.
+  </p>
+</Legal>
