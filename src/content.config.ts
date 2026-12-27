@@ -8,6 +8,9 @@ const casos = defineCollection({
     nombre: z.string(),
     /** Un proyecto en desarrollo no se presenta como un caso ya en uso. */
     estado: z.enum(['en-uso', 'en-desarrollo']).default('en-uso'),
+    /** Lo que se dice de un proyecto en desarrollo: si se puede tener ya, y a qué invita. */
+    disponibilidad: z.string().default('Todavía no disponible para contratar'),
+    invitacion: z.string().default('Hablemos'),
     /** Icono del proyecto, cuadrado, en src/assets/casos/. */
     icono: image(),
     titular: z.string(),
@@ -36,6 +39,10 @@ const casos = defineCollection({
         }),
       )
       .optional(),
+    /** Título de `funciones`, si el de siempre no encaja. */
+    funcionesTitulo: z.string().optional(),
+    /** Páginas propias del producto (privacidad, soporte), sin barra inicial. */
+    enlaces: z.array(z.object({ href: z.string(), texto: z.string() })).optional(),
     /** Un manual publicado aquí, con su enlace. */
     manual: z.object({ href: z.string(), texto: z.string() }).optional(),
     /** Imagen de 1200x630 para la tarjeta del enlace. Sin ella, la del estudio. */

@@ -29,7 +29,7 @@ export const GET: APIRoute = async ({ site }) => {
     '## Productos en desarrollo',
     '',
     ...casos.filter((c) => c.data.estado === 'en-desarrollo').map(
-      (c) => `- [${c.data.nombre}](${url(`casos/${c.id}/`)}): En desarrollo; todavía no disponible para contratar. ${c.data.resumen.replace(/\s+/g, ' ')}`,
+      (c) => `- [${c.data.nombre}](${url(`casos/${c.id}/`)}): En desarrollo; ${c.data.disponibilidad.toLowerCase()}. ${c.data.resumen.replace(/\s+/g, ' ')}`,
     ),
     '',
     '## Trastienda',

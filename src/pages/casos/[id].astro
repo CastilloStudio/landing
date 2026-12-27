@@ -88,7 +88,7 @@ const datos = [
           class="mb-8 size-20 rounded-2xl ring-1 ring-white/10"
         />
         <p class="eyebrow text-blue-soft">{caso.data.sector}</p>
-        {enDesarrollo && <p class="mt-5 inline-block rounded-full border border-white/30 px-4 py-2 text-sm text-bone">En desarrollo · Todavía no disponible para contratar</p>}
+        {enDesarrollo && <p class="mt-5 inline-block rounded-full border border-white/30 px-4 py-2 text-sm text-bone">En desarrollo · {caso.data.disponibilidad}</p>}
         <h1 class="titular mt-6 text-4xl sm:text-6xl">{caso.data.nombre}</h1>
         <p class="titular mt-6 max-w-2xl text-xl text-grey sm:text-2xl">
           {caso.data.titular}
@@ -121,7 +121,7 @@ const datos = [
           caso.data.funciones && (
             <section class="mt-16" aria-labelledby="funciones">
               <h2 id="funciones" class="titular text-2xl sm:text-3xl">
-                {enDesarrollo ? 'Lo que estamos preparando' : 'Lo que trae'}
+                {caso.data.funcionesTitulo ?? (enDesarrollo ? 'Lo que estamos preparando' : 'Lo que trae')}
               </h2>
               <ul class="mt-8 grid gap-4 sm:grid-cols-2">
                 {caso.data.funciones.map((f) => (
@@ -203,9 +203,21 @@ const datos = [
             href={`${inicio}#contacto`}
             class="rounded-full border border-grey px-7 py-3.5 transition-colors hover:bg-white"
           >
-            {enDesarrollo ? 'Hablemos de tu comercio' : 'Cuéntanos el tuyo'}
+            {enDesarrollo ? caso.data.invitacion : 'Cuéntanos el tuyo'}
           </a>
         </div>
+
+        {
+          caso.data.enlaces && (
+            <ul class="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm">
+              {caso.data.enlaces.map((e) => (
+                <li>
+                  <a href={ruta(e.href)} class="text-blue-ink underline underline-offset-4">{e.texto}</a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
       </div>
     </div>
   </main>

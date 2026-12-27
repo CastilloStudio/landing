@@ -1,0 +1,18 @@
+---
+import Legal from '../../layouts/Legal.astro';
+import { SITE } from '../../config';
+
+const privacidad = `${import.meta.env.BASE_URL}/setas/privacidad/`.replace(/\/{2,}/g, '/');
+const contacto = `mailto:${SITE.email}?subject=Soporte%20de%20Setas`;
+---
+
+<Legal titulo="Soporte de Setas">
+  <p>
+    Si tienes una duda sobre Setas o algo falla, escribe a <a href={contacto}>{SITE.email}</a>.
+    Indica qué estabas haciendo, el modelo de móvil y la versión de la app si la conoces.
+  </p>
+  <p>
+    Puedes describir el problema sin adjuntar tus rutas, coordenadas ni fotos.
+    Consulta la <a href={privacidad}>política de privacidad de Setas</a> para saber cómo se tratan los datos.
+  </p>
+</Legal>
