@@ -2,6 +2,7 @@
 orden: 5
 nombre: Vuelvo
 estado: en-desarrollo
+invitacion: Hablemos de tu comercio
 icono: ../../assets/casos/vuelvo.svg
 titular: Lo bueno merece volver.
 resumen: >-

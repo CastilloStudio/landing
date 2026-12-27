@@ -142,6 +142,15 @@ planes de pago hasta validar su estado. No enlazar el repositorio privado ni la
 demo local. La planificación y las dependencias externas viven en el contexto
 privado del estudio y en el repositorio de producto.
 
+### Setas: app en pruebas
+
+Está en `#en-desarrollo` y `/casos/setas/` (`src/content/casos/setas.md`). La
+política de privacidad (`/setas/privacidad/`) y el soporte (`/setas/soporte/`) son
+las direcciones que piden App Store y Google Play: **no cambiarlas de sitio**. Al
+salir en las tiendas se cambian `disponibilidad` y `web`. Nunca decir ni insinuar
+que la app sirva para saber si una seta se come. Las fotos de setas de las capturas
+llevan autor y licencia en el pie.
+
 ## Este repositorio es público
 
 Antes de escribir algo aquí —código, comentario, documento o mensaje de
